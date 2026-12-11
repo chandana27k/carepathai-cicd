@@ -1,0 +1,180 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarePath AI | Meds &amp; Allergies</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .cb {
+      --cb-bg: #e4ebf0; --cb-mesh-a: #b4d3ef; --cb-mesh-b: #b6e2e6; --cb-mesh-c: #cfe0f3;
+      --cb-glass: rgba(255,255,255,.55); --cb-glass-2: rgba(255,255,255,.72); --cb-rim: rgba(255,255,255,.82);
+      --cb-line: rgba(20,32,42,.09); --cb-line-2: rgba(20,32,42,.16);
+      --cb-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 24px 48px -30px rgba(28,60,82,.3);
+      --cb-text: #14202a; --cb-muted: #4c5a65; --cb-primary: #2a6f9a;
+      --cb-pill: #14202a; --cb-on-pill: #f3f7f8;
+      --cb-sky: #9fcbef; --cb-mint: #9fdce0; --cb-lemon: #cfe3f5; --cb-ocean: #173f5f;
+      --cb-up: #22735c; --cb-up-soft: #d5eee4; --cb-down: #b1412a; --cb-down-soft: #f8e1da;
+      font-family: 'Urbanist', system-ui, sans-serif; color: var(--cb-text); background: var(--cb-bg); font-variant-numeric: tabular-nums;
+    }
+    .cb[data-theme="dark"] {
+      --cb-bg: #0c1216; --cb-mesh-a: rgba(70,140,200,.30); --cb-mesh-b: rgba(46,160,128,.22); --cb-mesh-c: rgba(230,120,95,.14);
+      --cb-glass: rgba(255,255,255,.06); --cb-glass-2: rgba(255,255,255,.10); --cb-rim: rgba(255,255,255,.09);
+      --cb-line: rgba(255,255,255,.09); --cb-line-2: rgba(255,255,255,.16);
+      --cb-text: #e8eef1; --cb-muted: #a7b3bb; --cb-primary: #79b6e3;
+      --cb-pill: #e8eef1; --cb-on-pill: #0f171c; --cb-ocean: #24597a;
+    }
+    .cb-pane { border-radius: 22px; background: var(--cb-glass); box-shadow: inset 0 0 0 1px var(--cb-rim), var(--cb-shadow); backdrop-filter: blur(12px); }
+    .cb-mesh i { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .95; }
+    .cb-mesh i:nth-child(1) { width: 58vmax; height: 58vmax; left: -16vmax; top: -22vmax; background: radial-gradient(closest-side, var(--cb-mesh-a), transparent); }
+    .cb-mesh i:nth-child(2) { width: 64vmax; height: 64vmax; right: -20vmax; bottom: -26vmax; background: radial-gradient(closest-side, var(--cb-mesh-b), transparent); }
+    .cb-mesh i:nth-child(3) { width: 42vmax; height: 42vmax; right: 10vmax; top: -14vmax; background: radial-gradient(closest-side, var(--cb-mesh-c), transparent); }
+    .cb-side-btn { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 14px; border-radius: 14px; font-size: 13.5px; font-weight: 600; color: var(--cb-muted); transition: background-color .16s, color .16s; text-align: left; text-decoration: none; }
+    .cb-side-btn .material-symbols-outlined { font-size: 20px; width: 20px; height: 20px; }
+    .cb-side-btn:hover { background: var(--cb-glass-2); color: var(--cb-text); }
+    .cb-side-btn[aria-current="page"] { background: var(--cb-pill); color: var(--cb-on-pill); }
+  </style>
+</head>
+<body class="cb min-h-[1024px] relative isolate overflow-x-hidden" data-theme="light" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="cb-mesh pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <div class="relative w-full min-h-[1024px] flex flex-col lg:flex-row gap-5 p-4 lg:p-6" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="hidden lg:flex lg:w-[236px] shrink-0 cb-pane p-4 flex-col justify-between gap-5 self-stretch">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-3 px-1.5 pt-1">
+          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--cb-pill)] text-[var(--cb-on-pill)]">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">clinical_notes</span>
+          </span>
+          <div class="leading-tight">
+            <strong class="block text-[16.5px] font-bold tracking-tight">CarePath AI</strong>
+            <small class="text-[11.5px] text-[var(--cb-muted)]">Patient Consultation Prep</small>
+          </div>
+        </div>
+        <nav aria-label="Primary sections" class="flex flex-col gap-1.5">
+          <a href="/" class="cb-side-btn"><span class="material-symbols-outlined" aria-hidden="true">dashboard</span><span>Dashboard</span></a>
+          <a href="/visit-preparation/" class="cb-side-btn"><span class="material-symbols-outlined" aria-hidden="true">assignment</span><span>Visit Prep</span></a>
+          <a href="/symptoms/" class="cb-side-btn"><span class="material-symbols-outlined" aria-hidden="true">monitoring</span><span>Symptom Timeline</span></a>
+          <a href="CorbelMedsAllergies.html" aria-current="page" class="cb-side-btn"><span class="material-symbols-outlined" aria-hidden="true">medication</span><span>Meds &amp; Allergies</span></a>
+          <a href="/documents/" class="cb-side-btn"><span class="material-symbols-outlined" aria-hidden="true">folder_shared</span><span>Document Vault</span></a>
+          <a href="/post-visit/" class="cb-side-btn"><span class="material-symbols-outlined" aria-hidden="true">event_repeat</span><span>Post-Visit</span></a>
+        </nav>
+      </div>
+      <div class="border-t border-[var(--cb-line)] pt-4 flex flex-col gap-1">
+        <a href="/#settings" class="cb-side-btn"><span class="material-symbols-outlined" aria-hidden="true">settings</span><span>Settings</span></a>
+        <button id="theme-toggle" type="button" class="cb-side-btn"><span id="theme-icon" class="material-symbols-outlined" aria-hidden="true">dark_mode</span><span id="theme-label">Dark Mode</span></button>
+        <a href="/" class="cb-side-btn text-[var(--cb-down)]"><span class="material-symbols-outlined" aria-hidden="true">logout</span><span>Sign Out</span></a>
+      </div>
+    </aside>
+
+    <main class="flex-1 min-w-0 flex flex-col">
+      <div class="lg:hidden mb-4 flex items-center gap-1 rounded-full bg-[var(--cb-glass)] p-1 shadow-[inset_0_0_0_1px_var(--cb-rim)] overflow-x-auto">
+        <a href="/" class="px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold text-[var(--cb-muted)] shrink-0">Dashboard</a>
+        <a href="/visit-preparation/" class="px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold text-[var(--cb-muted)] shrink-0">Visit Prep</a>
+        <a href="/symptoms/" class="px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold text-[var(--cb-muted)] shrink-0">Timeline</a>
+        <a href="CorbelMedsAllergies.html" class="px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold bg-[var(--cb-pill)] text-[var(--cb-on-pill)] shrink-0">Meds</a>
+        <a href="/documents/" class="px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold text-[var(--cb-muted)] shrink-0">Vault</a>
+        <a href="/post-visit/" class="px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold text-[var(--cb-muted)] shrink-0">Post-Visit</a>
+      </div>
+
+      <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="text-[28px] font-semibold tracking-tight leading-tight">Medications &amp; Allergies</h1>
+          <p class="text-[13.5px] text-[var(--cb-muted)]">Active prescriptions, dosages, and allergy alerts synced to your Doctor Handoff Passport.</p>
+        </div>
+        <div class="inline-flex items-center gap-2 rounded-full bg-[var(--cb-mint)] px-3.5 py-1.5 text-[13px] font-semibold text-[var(--cb-ocean)]">
+          <span class="h-2 w-2 rounded-full bg-[var(--cb-primary)]" aria-hidden="true"></span>
+          <span>2 Active Meds · 2 Allergies</span>
+        </div>
+      </div>
+
+      <section class="flex-1 grid grid-cols-12 gap-4">
+        <article class="cb-pane col-span-12 lg:col-span-6 p-5 flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="text-[17px] font-semibold">Active Medications</h2>
+                <p class="text-[12.5px] text-[var(--cb-muted)]">Current prescriptions and over-the-counter items</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-[var(--cb-glass-2)] text-[var(--cb-muted)] text-[11.5px] font-semibold shadow-[inset_0_0_0_1px_var(--cb-line)]">Manual Entry</span>
+            </div>
+            <div id="med-list" class="grid gap-2.5 text-[13px]">
+              <div class="rounded-2xl bg-[var(--cb-glass-2)] p-4 shadow-[inset_0_0_0_1px_var(--cb-line)] flex items-center justify-between gap-3">
+                <div><strong class="block text-[14px]">Montelukast 10mg</strong><span class="text-[var(--cb-muted)]">1 tablet nightly · Airway inflammation · Started Nov 18</span></div>
+                <span class="px-2.5 py-1 rounded-full bg-[var(--cb-up-soft)] text-[var(--cb-up)] text-[11.5px] font-semibold">Active</span>
+              </div>
+              <div class="rounded-2xl bg-[var(--cb-glass-2)] p-4 shadow-[inset_0_0_0_1px_var(--cb-line)] flex items-center justify-between gap-3">
+                <div><strong class="block text-[14px]">Paracetamol 500mg</strong><span class="text-[var(--cb-muted)]">As needed (PRN) for fever &gt; 100°F · Started Dec 04</span></div>
+                <span class="px-2.5 py-1 rounded-full bg-[var(--cb-lemon)] text-[var(--cb-ocean)] text-[11.5px] font-semibold">PRN</span>
+              </div>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-[var(--cb-glass-2)] p-4 shadow-[inset_0_0_0_1px_var(--cb-line)] grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="med-name" type="text" placeholder="Medication name" class="rounded-xl border border-[var(--cb-line-2)] bg-transparent px-3 py-2 text-[13px]">
+            <input id="med-dose" type="text" placeholder="Dosage / schedule" class="rounded-xl border border-[var(--cb-line-2)] bg-transparent px-3 py-2 text-[13px]">
+            <button id="med-add-btn" type="button" class="px-4 py-2 rounded-full bg-[var(--cb-pill)] text-[var(--cb-on-pill)] text-[13px] font-semibold">Add Medication</button>
+          </div>
+        </article>
+
+        <article class="cb-pane col-span-12 lg:col-span-6 p-5 flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="text-[17px] font-semibold">Allergies &amp; Sensitivities</h2>
+                <p class="text-[12.5px] text-[var(--cb-muted)]">Highlighted on your Doctor Handoff Passport</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-[var(--cb-glass-2)] text-[var(--cb-muted)] text-[11.5px] font-semibold shadow-[inset_0_0_0_1px_var(--cb-line)]">Manual Entry</span>
+            </div>
+            <div id="allergy-list" class="grid gap-2.5 text-[13px]">
+              <div class="rounded-2xl bg-[var(--cb-down-soft)] p-4 flex items-center justify-between gap-3">
+                <div><strong class="block text-[14px] text-[var(--cb-down)]">Penicillin</strong><span class="text-[var(--cb-muted)]">Reaction: Skin rash &amp; hives · Verified</span></div>
+                <span class="px-2.5 py-1 rounded-full bg-white/75 text-[var(--cb-down)] text-[11.5px] font-semibold">Moderate</span>
+              </div>
+              <div class="rounded-2xl bg-[var(--cb-glass-2)] p-4 shadow-[inset_0_0_0_1px_var(--cb-line)] flex items-center justify-between gap-3">
+                <div><strong class="block text-[14px]">Dust Mites</strong><span class="text-[var(--cb-muted)]">Reaction: Morning sneezing &amp; nasal congestion</span></div>
+                <span class="px-2.5 py-1 rounded-full bg-[var(--cb-sky)] text-[var(--cb-ocean)] text-[11.5px] font-semibold">Mild</span>
+              </div>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-[var(--cb-glass-2)] p-4 shadow-[inset_0_0_0_1px_var(--cb-line)] grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="alg-name" type="text" placeholder="Allergen" class="rounded-xl border border-[var(--cb-line-2)] bg-transparent px-3 py-2 text-[13px]">
+            <input id="alg-react" type="text" placeholder="Reaction" class="rounded-xl border border-[var(--cb-line-2)] bg-transparent px-3 py-2 text-[13px]">
+            <button id="alg-add-btn" type="button" class="px-4 py-2 rounded-full bg-[var(--cb-pill)] text-[var(--cb-on-pill)] text-[13px] font-semibold">Add Allergy</button>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const body = document.body;
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        const next = body.dataset.theme === 'dark' ? 'light' : 'dark';
+        body.dataset.theme = next;
+        document.getElementById('theme-icon').textContent = next === 'dark' ? 'light_mode' : 'dark_mode';
+        document.getElementById('theme-label').textContent = next === 'dark' ? 'Light Mode' : 'Dark Mode';
+      });
+      document.getElementById('med-add-btn').addEventListener('click', () => {
+        const name = document.getElementById('med-name').value.trim(), dose = document.getElementById('med-dose').value.trim() || 'As directed';
+        if (!name) return;
+        const row = document.createElement('div');
+        row.className = 'rounded-2xl bg-[var(--cb-glass-2)] p-4 shadow-[inset_0_0_0_1px_var(--cb-line)] flex items-center justify-between gap-3';
+        row.innerHTML = `<div><strong class="block text-[14px]">${name}</strong><span class="text-[var(--cb-muted)]">${dose}</span></div><span class="px-2.5 py-1 rounded-full bg-[var(--cb-up-soft)] text-[var(--cb-up)] text-[11.5px] font-semibold">Active</span>`;
+        document.getElementById('med-list').appendChild(row);
+        document.getElementById('med-name').value = ''; document.getElementById('med-dose').value = '';
+      });
+      document.getElementById('alg-add-btn').addEventListener('click', () => {
+        const name = document.getElementById('alg-name').value.trim(), react = document.getElementById('alg-react').value.trim() || 'Reported sensitivity';
+        if (!name) return;
+        const row = document.createElement('div');
+        row.className = 'rounded-2xl bg-[var(--cb-glass-2)] p-4 shadow-[inset_0_0_0_1px_var(--cb-line)] flex items-center justify-between gap-3';
+        row.innerHTML = `<div><strong class="block text-[14px]">${name}</strong><span class="text-[var(--cb-muted)]">Reaction: ${react}</span></div><span class="px-2.5 py-1 rounded-full bg-[var(--cb-sky)] text-[var(--cb-ocean)] text-[11.5px] font-semibold">Logged</span>`;
+        document.getElementById('allergy-list').appendChild(row);
+        document.getElementById('alg-name').value = ''; document.getElementById('alg-react').value = '';
+      });
+    })();
+  </script>
+
+
+</body></html>

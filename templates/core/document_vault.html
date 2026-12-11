@@ -1,0 +1,186 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarePath AI | Document Vault</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .cb {
+      --cb-bg: #e4ebf0; --cb-mesh-a: #b4d3ef; --cb-mesh-b: #b6e2e6; --cb-mesh-c: #cfe0f3;
+      --cb-glass: rgba(255,255,255,.55); --cb-glass-2: rgba(255,255,255,.72); --cb-rim: rgba(255,255,255,.82);
+      --cb-line: rgba(20,32,42,.09); --cb-line-2: rgba(20,32,42,.16);
+      --cb-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 24px 48px -30px rgba(28,60,82,.3);
+      --cb-text: #14202a; --cb-muted: #4c5a65; --cb-primary: #2a6f9a;
+      --cb-pill: #14202a; --cb-on-pill: #f3f7f8;
+      --cb-sky: #9fcbef; --cb-mint: #9fdce0; --cb-lemon: #cfe3f5; --cb-ocean: #173f5f;
+      --cb-up: #22735c; --cb-up-soft: #d5eee4; --cb-down: #b1412a;
+      font-family: 'Urbanist', system-ui, sans-serif; color: var(--cb-text); background: var(--cb-bg); font-variant-numeric: tabular-nums;
+    }
+    .cb[data-theme="dark"] {
+      --cb-bg: #0c1216; --cb-mesh-a: rgba(70,140,200,.30); --cb-mesh-b: rgba(46,160,128,.22); --cb-mesh-c: rgba(230,120,95,.14);
+      --cb-glass: rgba(255,255,255,.06); --cb-glass-2: rgba(255,255,255,.10); --cb-rim: rgba(255,255,255,.09);
+      --cb-line: rgba(255,255,255,.09); --cb-line-2: rgba(255,255,255,.16);
+      --cb-text: #e8eef1; --cb-muted: #a7b3bb; --cb-primary: #79b6e3;
+      --cb-pill: #e8eef1; --cb-on-pill: #0f171c; --cb-ocean: #24597a;
+    }
+    .cb-pane { border-radius: 22px; background: var(--cb-glass); box-shadow: inset 0 0 0 1px var(--cb-rim), var(--cb-shadow); backdrop-filter: blur(12px); }
+    .cb-mesh i { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .95; }
+    .cb-mesh i:nth-child(1) { width: 58vmax; height: 58vmax; left: -16vmax; top: -22vmax; background: radial-gradient(closest-side, var(--cb-mesh-a), transparent); }
+    .cb-mesh i:nth-child(2) { width: 64vmax; height: 64vmax; right: -20vmax; bottom: -26vmax; background: radial-gradient(closest-side, var(--cb-mesh-b), transparent); }
+    .cb-mesh i:nth-child(3) { width: 42vmax; height: 42vmax; right: 10vmax; top: -14vmax; background: radial-gradient(closest-side, var(--cb-mesh-c), transparent); }
+    .cb-side-btn { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 14px; border-radius: 14px; font-size: 13.5px; font-weight: 600; color: var(--cb-muted); transition: background-color .16s, color .16s; text-align: left; text-decoration: none; }
+    .cb-side-btn .material-symbols-outlined { font-size: 20px; width: 20px; height: 20px; }
+    .cb-side-btn:hover { background: var(--cb-glass-2); color: var(--cb-text); }
+    .cb-side-btn[aria-current="page"] { background: var(--cb-pill); color: var(--cb-on-pill); }
+  </style>
+</head>
+<body class="cb min-h-[1024px] relative isolate overflow-x-hidden" data-theme="light" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="cb-mesh pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <div class="relative w-full min-h-[1024px] flex flex-col lg:flex-row gap-5 p-4 lg:p-6" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="hidden lg:flex lg:w-[236px] shrink-0 cb-pane p-4 flex-col justify-between gap-5 self-stretch">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-3 px-1.5 pt-1">
+          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--cb-pill)] text-[var(--cb-on-pill)]">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">clinical_notes</span>
+          </span>
+          <div class="leading-tight">
+            <strong class="block text-[16.5px] font-bold tracking-tight">CarePath AI</strong>
+            <small class="text-[11.5px] text-[var(--cb-muted)]">Patient Consultation Prep</small>
+          </div>
+        </div>
+        <nav aria-label="Primary sections" class="flex flex-col gap-1.5">
+          <a href="/" class="cb-side-btn"><span class="material-symbols-outlined" aria-hidden="true">dashboard</span><span>Dashboard</span></a>
+          <a href="/visit-preparation/" class="cb-side-btn"><span class="material-symbols-outlined" aria-hidden="true">assignment</span><span>Visit Prep</span></a>
+          <a href="/symptoms/" class="cb-side-btn"><span class="material-symbols-outlined" aria-hidden="true">monitoring</span><span>Symptom Timeline</span></a>
+          <a href="/medicines/" class="cb-side-btn"><span class="material-symbols-outlined" aria-hidden="true">medication</span><span>Meds &amp; Allergies</span></a>
+          <a href="/documents/" aria-current="page" class="cb-side-btn"><span class="material-symbols-outlined" aria-hidden="true">folder_shared</span><span>Document Vault</span></a>
+          <a href="/post-visit/" class="cb-side-btn"><span class="material-symbols-outlined" aria-hidden="true">event_repeat</span><span>Post-Visit</span></a>
+        </nav>
+      </div>
+      <div class="border-t border-[var(--cb-line)] pt-4 flex flex-col gap-1">
+        <a href="/#settings" class="cb-side-btn"><span class="material-symbols-outlined" aria-hidden="true">settings</span><span>Settings</span></a>
+        <button id="theme-toggle" type="button" class="cb-side-btn"><span id="theme-icon" class="material-symbols-outlined" aria-hidden="true">dark_mode</span><span id="theme-label">Dark Mode</span></button>
+        <a href="/" class="cb-side-btn text-[var(--cb-down)]"><span class="material-symbols-outlined" aria-hidden="true">logout</span><span>Sign Out</span></a>
+      </div>
+    </aside>
+
+    <main class="flex-1 min-w-0 flex flex-col">
+      <div class="lg:hidden mb-4 flex items-center gap-1 rounded-full bg-[var(--cb-glass)] p-1 shadow-[inset_0_0_0_1px_var(--cb-rim)] overflow-x-auto">
+        <a href="/" class="px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold text-[var(--cb-muted)] shrink-0">Dashboard</a>
+        <a href="/visit-preparation/" class="px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold text-[var(--cb-muted)] shrink-0">Visit Prep</a>
+        <a href="/symptoms/" class="px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold text-[var(--cb-muted)] shrink-0">Timeline</a>
+        <a href="/medicines/" class="px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold text-[var(--cb-muted)] shrink-0">Meds</a>
+        <a href="/documents/" class="px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold bg-[var(--cb-pill)] text-[var(--cb-on-pill)] shrink-0">Vault</a>
+        <a href="/post-visit/" class="px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold text-[var(--cb-muted)] shrink-0">Post-Visit</a>
+      </div>
+
+      <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="text-[28px] font-semibold tracking-tight leading-tight">Medical Document Vault</h1>
+          <p class="text-[13.5px] text-[var(--cb-muted)]">Upload and organize lab reports, imaging notes, and prescriptions for your OPD visit.</p>
+        </div>
+        <div class="inline-flex items-center gap-2 rounded-full bg-[var(--cb-mint)] px-3.5 py-1.5 text-[13px] font-semibold text-[var(--cb-ocean)]">
+          <span class="h-2 w-2 rounded-full bg-[var(--cb-primary)]" aria-hidden="true"></span>
+          <span>2 Files in Passport</span>
+        </div>
+      </div>
+
+      <section class="flex-1 flex flex-col gap-4">
+        <!-- Upload Card -->
+        <article class="cb-pane p-5 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <span class="grid h-11 w-11 place-items-center rounded-2xl bg-[var(--cb-sky)] text-[var(--cb-ocean)]">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">upload_file</span>
+            </span>
+            <div>
+              <h2 class="text-[16px] font-semibold">Upload Medical Report or Prescription</h2>
+              <p class="text-[12.5px] text-[var(--cb-muted)]">Supports PDF, PNG, or JPG · Manual Upload</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="doc-title" type="text" placeholder="File name (e.g., Thyroid_Panel.pdf)" class="rounded-xl border border-[var(--cb-line-2)] bg-[var(--cb-glass-2)] px-3 py-2 text-[13px]">
+            <select id="doc-cat" class="rounded-xl border border-[var(--cb-line-2)] bg-[var(--cb-glass-2)] px-3 py-2 text-[13px]">
+              <option value="lab">Lab Report</option>
+              <option value="imaging">Imaging</option>
+              <option value="rx">Prescription</option>
+            </select>
+            <button id="doc-add-btn" type="button" class="px-4 py-2 rounded-full bg-[var(--cb-pill)] text-[var(--cb-on-pill)] text-[13px] font-semibold">Add Document</button>
+          </div>
+        </article>
+
+        <!-- Vault Grid -->
+        <article class="cb-pane flex-1 p-5 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="text-[17px] font-semibold">Organized Records</h2>
+            <div class="flex items-center gap-1 rounded-full bg-[var(--cb-glass-2)] p-1 shadow-[inset_0_0_0_1px_var(--cb-line)]">
+              <button type="button" data-vfilter="all" class="vfilter-btn px-3 py-1 rounded-full text-[12px] font-semibold bg-[var(--cb-pill)] text-[var(--cb-on-pill)]">All</button>
+              <button type="button" data-vfilter="lab" class="vfilter-btn px-3 py-1 rounded-full text-[12px] font-semibold text-[var(--cb-muted)]">Lab Reports</button>
+              <button type="button" data-vfilter="imaging" class="vfilter-btn px-3 py-1 rounded-full text-[12px] font-semibold text-[var(--cb-muted)]">Imaging</button>
+              <button type="button" data-vfilter="rx" class="vfilter-btn px-3 py-1 rounded-full text-[12px] font-semibold text-[var(--cb-muted)]">Prescriptions</button>
+            </div>
+          </div>
+
+          <div id="vault-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-[13px]">
+            <div data-vcat="lab" class="vault-card rounded-2xl bg-[var(--cb-glass-2)] p-4 shadow-[inset_0_0_0_1px_var(--cb-line)] flex flex-col justify-between gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <span class="grid h-10 w-10 place-items-center rounded-xl bg-[var(--cb-sky)] text-[var(--cb-ocean)]"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span></span>
+                <span class="px-2.5 py-0.5 rounded-full bg-[var(--cb-up-soft)] text-[var(--cb-up)] text-[11px] font-semibold">In Passport</span>
+              </div>
+              <div><strong class="block text-[14px]">CBC_Blood_Report_Dec04.pdf</strong><span class="text-[12px] text-[var(--cb-muted)]">Lab Report · 420 KB · Dec 04</span></div>
+            </div>
+            <div data-vcat="imaging" class="vault-card rounded-2xl bg-[var(--cb-glass-2)] p-4 shadow-[inset_0_0_0_1px_var(--cb-line)] flex flex-col justify-between gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <span class="grid h-10 w-10 place-items-center rounded-xl bg-[var(--cb-mint)] text-[var(--cb-ocean)]"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">radiology</span></span>
+                <span class="px-2.5 py-0.5 rounded-full bg-[var(--cb-up-soft)] text-[var(--cb-up)] text-[11px] font-semibold">In Passport</span>
+              </div>
+              <div><strong class="block text-[14px]">Chest_XRay_Note_Dec05.pdf</strong><span class="text-[12px] text-[var(--cb-muted)]">Imaging · 1.1 MB · Dec 05</span></div>
+            </div>
+            <div data-vcat="rx" class="vault-card rounded-2xl bg-[var(--cb-glass-2)] p-4 shadow-[inset_0_0_0_1px_var(--cb-line)] flex flex-col justify-between gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <span class="grid h-10 w-10 place-items-center rounded-xl bg-[var(--cb-lemon)] text-[var(--cb-ocean)]"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">prescriptions</span></span>
+                <span class="px-2.5 py-0.5 rounded-full bg-[var(--cb-glass)] text-[var(--cb-muted)] text-[11px] font-semibold">Archived</span>
+              </div>
+              <div><strong class="block text-[14px]">Prior_OPD_Rx_Nov18.pdf</strong><span class="text-[12px] text-[var(--cb-muted)]">Prescription · 280 KB · Nov 18</span></div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const body = document.body;
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        const next = body.dataset.theme === 'dark' ? 'light' : 'dark';
+        body.dataset.theme = next;
+        document.getElementById('theme-icon').textContent = next === 'dark' ? 'light_mode' : 'dark_mode';
+        document.getElementById('theme-label').textContent = next === 'dark' ? 'Light Mode' : 'Dark Mode';
+      });
+      document.querySelectorAll('.vfilter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.getAttribute('data-vfilter');
+          document.querySelectorAll('.vfilter-btn').forEach((b) => {
+            b.className = b === btn ? 'vfilter-btn px-3 py-1 rounded-full text-[12px] font-semibold bg-[var(--cb-pill)] text-[var(--cb-on-pill)]' : 'vfilter-btn px-3 py-1 rounded-full text-[12px] font-semibold text-[var(--cb-muted)]';
+          });
+          document.querySelectorAll('.vault-card').forEach((card) => { card.classList.toggle('hidden', cat !== 'all' && card.getAttribute('data-vcat') !== cat); });
+        });
+      });
+      document.getElementById('doc-add-btn').addEventListener('click', () => {
+        const title = document.getElementById('doc-title').value.trim(), cat = document.getElementById('doc-cat').value;
+        if (!title) return;
+        const card = document.createElement('div');
+        card.setAttribute('data-vcat', cat);
+        card.className = 'vault-card rounded-2xl bg-[var(--cb-glass-2)] p-4 shadow-[inset_0_0_0_1px_var(--cb-line)] flex flex-col justify-between gap-3';
+        card.innerHTML = `<div class="flex items-start justify-between gap-2"><span class="grid h-10 w-10 place-items-center rounded-xl bg-[var(--cb-sky)] text-[var(--cb-ocean)]"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span></span><span class="px-2.5 py-0.5 rounded-full bg-[var(--cb-up-soft)] text-[var(--cb-up)] text-[11px] font-semibold">In Passport</span></div><div><strong class="block text-[14px]">${title}</strong><span class="text-[12px] text-[var(--cb-muted)]">Added Today</span></div>`;
+        document.getElementById('vault-grid').prepend(card);
+        document.getElementById('doc-title').value = '';
+      });
+    })();
+  </script>
+
+
+</body></html>

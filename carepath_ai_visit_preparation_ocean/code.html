@@ -1,0 +1,278 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarePath AI | Visit Preparation</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .cb {
+      --cb-bg: #e4ebf0; --cb-mesh-a: #b4d3ef; --cb-mesh-b: #b6e2e6; --cb-mesh-c: #cfe0f3;
+      --cb-glass: rgba(255,255,255,.55); --cb-glass-2: rgba(255,255,255,.72); --cb-glass-3: rgba(255,255,255,.90); --cb-rim: rgba(255,255,255,.82);
+      --cb-well: rgba(20,32,42,.06); --cb-line: rgba(20,32,42,.09); --cb-line-2: rgba(20,32,42,.16);
+      --cb-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 24px 48px -30px rgba(28,60,82,.3);
+      --cb-text: #14202a; --cb-muted: #4c5a65; --cb-faint: #5f6d78;
+      --cb-primary: #2a6f9a; --cb-primary-ink: #1d5578; --cb-primary-soft: #d6e8f5;
+      --cb-pill: #14202a; --cb-on-pill: #f3f7f8;
+      --cb-sky: #9fcbef; --cb-mint: #9fdce0; --cb-coral: #8fc6d6; --cb-lemon: #cfe3f5; --cb-ocean: #173f5f;
+      --cb-up: #22735c; --cb-up-soft: #d5eee4; --cb-down: #b1412a; --cb-down-soft: #f8e1da;
+      font-family: 'Urbanist', system-ui, sans-serif; color: var(--cb-text); background: var(--cb-bg); font-variant-numeric: tabular-nums;
+    }
+    .cb[data-theme="dark"] {
+      --cb-bg: #0c1216; --cb-mesh-a: rgba(70,140,200,.30); --cb-mesh-b: rgba(46,160,128,.22); --cb-mesh-c: rgba(230,120,95,.14);
+      --cb-glass: rgba(255,255,255,.06); --cb-glass-2: rgba(255,255,255,.10); --cb-rim: rgba(255,255,255,.09);
+      --cb-well: rgba(255,255,255,.07); --cb-line: rgba(255,255,255,.09); --cb-line-2: rgba(255,255,255,.16);
+      --cb-text: #e8eef1; --cb-muted: #a7b3bb; --cb-faint: #8d9aa3;
+      --cb-primary: #79b6e3; --cb-primary-ink: #a9d2f1; --cb-primary-soft: rgba(121,182,227,.15);
+      --cb-pill: #e8eef1; --cb-on-pill: #0f171c; --cb-ocean: #24597a;
+    }
+    .cb-pane { border-radius: 22px; background: var(--cb-glass); box-shadow: inset 0 0 0 1px var(--cb-rim), var(--cb-shadow); backdrop-filter: blur(12px); }
+    .cb-mesh i { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .95; }
+    .cb-mesh i:nth-child(1) { width: 58vmax; height: 58vmax; left: -16vmax; top: -22vmax; background: radial-gradient(closest-side, var(--cb-mesh-a), transparent); }
+    .cb-mesh i:nth-child(2) { width: 64vmax; height: 64vmax; right: -20vmax; bottom: -26vmax; background: radial-gradient(closest-side, var(--cb-mesh-b), transparent); }
+    .cb-mesh i:nth-child(3) { width: 42vmax; height: 42vmax; right: 10vmax; top: -14vmax; background: radial-gradient(closest-side, var(--cb-mesh-c), transparent); }
+    .cb-side-btn { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 14px; border-radius: 14px; font-size: 13.5px; font-weight: 600; color: var(--cb-muted); transition: background-color .16s, color .16s; text-align: left; text-decoration: none; }
+    .cb-side-btn .material-symbols-outlined { font-size: 20px; width: 20px; height: 20px; }
+    .cb-side-btn:hover { background: var(--cb-glass-2); color: var(--cb-text); }
+    .cb-side-btn[aria-current="page"] { background: var(--cb-pill); color: var(--cb-on-pill); }
+
+    .cb-dart-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; height: 44px; min-width: 210px; }
+    .cb-dart-btn { position: relative; width: 100%; height: 44px; border-radius: 999px; background: var(--cb-pill); color: var(--cb-on-pill); font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; border: none; outline: none; overflow: visible; transition: transform .16s ease; box-shadow: 0 8px 20px -10px rgba(20,32,42,.45); }
+    .cb-dart-btn[data-state="folding"] { background: transparent; box-shadow: none; color: transparent; pointer-events: none; }
+    .cb-dart-btn[data-state="sent"] { background: var(--cb-up-soft); color: var(--cb-up); box-shadow: inset 0 0 0 1px var(--cb-up); }
+    .cb-dart-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; opacity: 0; }
+    .cb-dart-btn[data-state="folding"] .cb-dart-svg { opacity: 1; }
+    .cb-dart-wake { stroke: var(--cb-primary); stroke-width: 1.75; stroke-linecap: round; fill: none; opacity: 0; }
+    .cb-dart-sent-badge { display: none; align-items: center; gap: 6px; font-weight: 600; }
+    .cb-dart-btn[data-state="sent"] .cb-dart-label { display: none; }
+    .cb-dart-btn[data-state="sent"] .cb-dart-sent-badge { display: inline-flex; }
+  </style>
+</head>
+<body class="cb min-h-[1024px] relative isolate overflow-x-hidden" data-theme="light" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="cb-mesh pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <div class="relative w-full min-h-[1024px] flex flex-col lg:flex-row gap-5 p-4 lg:p-6" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar -->
+    <aside class="hidden lg:flex lg:w-[236px] shrink-0 cb-pane p-4 flex-col justify-between gap-5 self-stretch">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-3 px-1.5 pt-1">
+          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--cb-pill)] text-[var(--cb-on-pill)]">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">clinical_notes</span>
+          </span>
+          <div class="leading-tight">
+            <strong class="block text-[16.5px] font-bold tracking-tight">CarePath AI</strong>
+            <small class="text-[11.5px] text-[var(--cb-muted)]">Patient Consultation Prep</small>
+          </div>
+        </div>
+        <nav aria-label="Primary sections" class="flex flex-col gap-1.5">
+          <a href="../carepath-corbel-dashboard/CarePathCorbelDashboard.html" class="cb-side-btn"><span class="material-symbols-outlined" aria-hidden="true">dashboard</span><span>Dashboard</span></a>
+          <a href="CorbelVisitPrep.html" aria-current="page" class="cb-side-btn"><span class="material-symbols-outlined" aria-hidden="true">assignment</span><span>Visit Prep</span></a>
+          <a href="../carepath-corbel-timeline/CorbelSymptomTimeline.html" class="cb-side-btn"><span class="material-symbols-outlined" aria-hidden="true">monitoring</span><span>Symptom Timeline</span></a>
+          <a href="../carepath-corbel-meds/CorbelMedsAllergies.html" class="cb-side-btn"><span class="material-symbols-outlined" aria-hidden="true">medication</span><span>Meds &amp; Allergies</span></a>
+          <a href="../carepath-corbel-vault/CorbelDocumentVault.html" class="cb-side-btn"><span class="material-symbols-outlined" aria-hidden="true">folder_shared</span><span>Document Vault</span></a>
+          <a href="../carepath-corbel-post-visit/CorbelPostVisit.html" class="cb-side-btn"><span class="material-symbols-outlined" aria-hidden="true">event_repeat</span><span>Post-Visit</span></a>
+        </nav>
+      </div>
+      <div class="border-t border-[var(--cb-line)] pt-4 flex flex-col gap-1">
+        <a href="../carepath-corbel-dashboard/CarePathCorbelDashboard.html#settings" class="cb-side-btn"><span class="material-symbols-outlined" aria-hidden="true">settings</span><span>Settings</span></a>
+        <button id="theme-toggle" type="button" class="cb-side-btn"><span id="theme-icon" class="material-symbols-outlined" aria-hidden="true">dark_mode</span><span id="theme-label">Dark Mode</span></button>
+        <a href="../carepath-corbel-dashboard/CarePathCorbelDashboard.html" class="cb-side-btn text-[var(--cb-down)]"><span class="material-symbols-outlined" aria-hidden="true">logout</span><span>Sign Out</span></a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 flex flex-col">
+      <!-- Mobile Nav -->
+      <div class="lg:hidden mb-4 flex items-center gap-1 rounded-full bg-[var(--cb-glass)] p-1 shadow-[inset_0_0_0_1px_var(--cb-rim)] overflow-x-auto">
+        <a href="../carepath-corbel-dashboard/CarePathCorbelDashboard.html" class="px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold text-[var(--cb-muted)] shrink-0">Dashboard</a>
+        <a href="CorbelVisitPrep.html" class="px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold bg-[var(--cb-pill)] text-[var(--cb-on-pill)] shrink-0">Visit Prep</a>
+        <a href="../carepath-corbel-timeline/CorbelSymptomTimeline.html" class="px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold text-[var(--cb-muted)] shrink-0">Timeline</a>
+        <a href="../carepath-corbel-meds/CorbelMedsAllergies.html" class="px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold text-[var(--cb-muted)] shrink-0">Meds</a>
+        <a href="../carepath-corbel-vault/CorbelDocumentVault.html" class="px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold text-[var(--cb-muted)] shrink-0">Vault</a>
+        <a href="../carepath-corbel-post-visit/CorbelPostVisit.html" class="px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold text-[var(--cb-muted)] shrink-0">Post-Visit</a>
+      </div>
+
+      <!-- Page Head -->
+      <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="text-[28px] font-semibold tracking-tight leading-tight">Visit Preparation</h1>
+          <p class="text-[13.5px] text-[var(--cb-muted)]">Symptom entry, onset &amp; severity details, AI OPD routing, and Doctor Handoff Passport.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="hidden sm:inline-flex items-center gap-2 rounded-full bg-[var(--cb-glass)] px-3.5 py-1.5 shadow-[inset_0_0_0_1px_var(--cb-rim)] text-[12.5px] font-semibold text-[var(--cb-muted)]">
+            <span class="h-2 w-2 rounded-full bg-[var(--cb-primary)]" aria-hidden="true"></span>
+            <span>Dec 09 Consultation</span>
+          </span>
+          <div class="inline-flex items-center gap-2 rounded-full bg-[var(--cb-mint)] px-3.5 py-1.5 text-[13px] font-semibold text-[var(--cb-ocean)]">
+            <span class="h-2 w-2 rounded-full bg-[var(--cb-primary)]" aria-hidden="true"></span>
+            <span>Non-Diagnostic Support · OPD #4082</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visit Prep Grid -->
+      <section class="flex-1 grid grid-cols-12 gap-4">
+        <!-- Left: Symptom Entry & Onset/Duration/Severity + AI Classifier (7 cols) -->
+        <article class="cb-pane col-span-12 lg:col-span-7 p-5 flex flex-col justify-between gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-[17px] font-semibold">Symptom Entry &amp; AI OPD Routing</h2>
+              <p class="text-[12.5px] text-[var(--cb-muted)]">Describe symptoms in your own words with onset, duration &amp; severity</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-[var(--cb-primary-soft)] text-[var(--cb-primary-ink)] text-[12px] font-semibold">AI Classifier · TF-IDF + MNB</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-[13px]">
+            <div>
+              <label for="vp-onset" class="block text-[12px] font-semibold text-[var(--cb-muted)] mb-1">Onset Date</label>
+              <input id="vp-onset" type="date" value="2026-12-02" class="w-full rounded-xl border border-[var(--cb-line-2)] bg-[var(--cb-glass-2)] px-3 py-2 text-[13px]">
+            </div>
+            <div>
+              <label for="vp-duration" class="block text-[12px] font-semibold text-[var(--cb-muted)] mb-1">Duration</label>
+              <select id="vp-duration" class="w-full rounded-xl border border-[var(--cb-line-2)] bg-[var(--cb-glass-2)] px-3 py-2 text-[13px]">
+                <option>1–2 days</option>
+                <option selected>5 days</option>
+                <option>1–2 weeks</option>
+                <option>Over 2 weeks</option>
+              </select>
+            </div>
+            <div>
+              <label for="vp-severity" class="block text-[12px] font-semibold text-[var(--cb-muted)] mb-1">Current Severity (1–10)</label>
+              <input id="vp-severity" type="number" min="1" max="10" value="5" class="w-full rounded-xl border border-[var(--cb-line-2)] bg-[var(--cb-glass-2)] px-3 py-2 text-[13px]">
+            </div>
+          </div>
+
+          <div>
+            <label for="ai-sym-input" class="block text-[12px] font-semibold text-[var(--cb-muted)] mb-1">Symptom Description</label>
+            <textarea id="ai-sym-input" rows="3" class="w-full rounded-xl border border-[var(--cb-line-2)] bg-[var(--cb-glass-2)] p-3.5 text-[14px]">Persistent dry cough for 5 days, mild evening fever (100.2°F), and throat irritation when swallowing.</textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[12.5px] text-[var(--cb-muted)]">Suggests a starting OPD category · Non-diagnostic</span>
+            <button id="ai-analyze-btn" type="button" class="px-4 py-2 rounded-full bg-[var(--cb-pill)] text-[var(--cb-on-pill)] text-[13px] font-semibold">Analyze Symptoms</button>
+          </div>
+
+          <div class="rounded-2xl bg-[var(--cb-glass-2)] p-4 shadow-[inset_0_0_0_1px_var(--cb-line)] flex items-center justify-between gap-4">
+            <div>
+              <span class="text-[12px] text-[var(--cb-muted)]">Suggested Starting OPD</span>
+              <p id="ai-dept" class="mt-0.5 text-[18px] font-semibold">Pulmonology / General Medicine</p>
+            </div>
+            <span id="ai-conf" class="px-3 py-1 rounded-full bg-[var(--cb-mint)] text-[var(--cb-ocean)] font-mono text-[12px] font-semibold">84% match</span>
+          </div>
+        </article>
+
+        <!-- Right: Doctor Questions + Handoff Passport (5 cols) -->
+        <div class="col-span-12 lg:col-span-5 flex flex-col gap-4">
+          <article class="cb-pane p-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-[16px] font-semibold">Questions for Doctor</h2>
+              <span class="px-2.5 py-1 rounded-full bg-[var(--cb-glass-2)] text-[var(--cb-muted)] text-[11.5px] font-semibold shadow-[inset_0_0_0_1px_var(--cb-line)]">Manual Entry</span>
+            </div>
+            <ul id="dq-list" class="grid gap-2 text-[13px]">
+              <li class="rounded-xl bg-[var(--cb-glass-2)] px-3 py-2.5 shadow-[inset_0_0_0_1px_var(--cb-line)]">Should I continue Montelukast 10mg for another week?</li>
+              <li class="rounded-xl bg-[var(--cb-glass-2)] px-3 py-2.5 shadow-[inset_0_0_0_1px_var(--cb-line)]">Is a follow-up chest check needed if evening fever stops?</li>
+            </ul>
+            <div class="flex gap-2">
+              <input id="dq-input" type="text" placeholder="Add a question for your doctor..." class="flex-1 rounded-xl border border-[var(--cb-line-2)] bg-[var(--cb-glass-2)] px-3 py-2 text-[13px]">
+              <button id="dq-add" type="button" class="px-4 py-2 rounded-full bg-[var(--cb-pill)] text-[var(--cb-on-pill)] text-[12.5px] font-semibold">Add</button>
+            </div>
+          </article>
+
+          <article class="cb-pane flex-1 p-5 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-[16px] font-semibold">Doctor Handoff Passport</h2>
+              <span class="px-2.5 py-1 rounded-full bg-[var(--cb-sky)] text-[var(--cb-ocean)] text-[11.5px] font-semibold">Ready</span>
+            </div>
+            <div class="rounded-2xl bg-[var(--cb-glass-2)] p-4 grid gap-2 text-[13px] shadow-[inset_0_0_0_1px_var(--cb-line)]">
+              <div class="flex justify-between font-semibold border-b border-[var(--cb-line)] pb-2"><span>OPD #4082 · Dec 09</span><span id="pass-dept">Pulmonology</span></div>
+              <p><strong>Onset &amp; Duration:</strong> Dec 02 (5 days) · Severity 5/10</p>
+              <p><strong>Symptoms:</strong> Dry cough, evening fever (100.2°F)</p>
+              <p><strong>Meds &amp; Allergy:</strong> Montelukast 10mg · Penicillin</p>
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-[12px] text-[var(--cb-muted)]">Share to OPD Desk</span>
+              <div class="cb-dart-wrap">
+                <button type="button" class="cb-dart-btn">
+                  <span class="cb-dart-label inline-flex items-center gap-2"><span class="material-symbols-outlined text-[17px]" aria-hidden="true">send</span><span>Send Handoff Passport</span></span>
+                  <span class="cb-dart-sent-badge"><span class="material-symbols-outlined text-[17px]" aria-hidden="true">check_circle</span><span>Passport Sent</span></span>
+                  <svg class="cb-dart-svg" viewBox="0 0 210 44" aria-hidden="true">
+                    <path class="cb-dart-wake" d></path><path class="cb-dart-wake" d></path>
+                    <path class="cb-dart-facet" d></path><path class="cb-dart-facet" d></path><path class="cb-dart-facet" d></path><path class="cb-dart-facet" d></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const body = document.body;
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        const next = body.dataset.theme === 'dark' ? 'light' : 'dark';
+        body.dataset.theme = next;
+        document.getElementById('theme-icon').textContent = next === 'dark' ? 'light_mode' : 'dark_mode';
+        document.getElementById('theme-label').textContent = next === 'dark' ? 'Light Mode' : 'Dark Mode';
+      });
+
+      document.getElementById('ai-analyze-btn').addEventListener('click', () => {
+        const t = (document.getElementById('ai-sym-input').value || '').toLowerCase();
+        const dept = t.includes('rash') ? 'Dermatology' : t.includes('knee') ? 'Orthopedics' : 'Pulmonology / General Medicine';
+        document.getElementById('ai-dept').textContent = dept;
+        document.getElementById('pass-dept').textContent = dept;
+      });
+
+      document.getElementById('dq-add').addEventListener('click', () => {
+        const val = document.getElementById('dq-input').value.trim();
+        if (!val) return;
+        const li = document.createElement('li');
+        li.className = 'rounded-xl bg-[var(--cb-glass-2)] px-3 py-2.5 shadow-[inset_0_0_0_1px_var(--cb-line)]';
+        li.textContent = val;
+        document.getElementById('dq-list').appendChild(li);
+        document.getElementById('dq-input').value = '';
+      });
+
+      document.querySelectorAll('.cb-dart-btn').forEach((btn) => {
+        const facets = btn.querySelectorAll('.cb-dart-facet');
+        const wakes = btn.querySelectorAll('.cb-dart-wake');
+        let running = false;
+        btn.addEventListener('click', () => {
+          if (running || btn.getAttribute('data-state') === 'sent') return;
+          running = true;
+          btn.setAttribute('data-state', 'folding');
+          const W = 210, H = 44, cx = W / 2, cy = H / 2, start = performance.now(), dur = 1050;
+          const lerp = (a, b, t) => a + (b - a) * t;
+          const clamp01 = (v) => Math.max(0, Math.min(1, v));
+          function frame(now) {
+            const p = clamp01((now - start) / dur), f = clamp01(p / 0.42), fly = clamp01((p - 0.42) / 0.43);
+            const dx = fly * fly * 120, dy = -fly * fly * 64 + Math.sin(fly * Math.PI) * -10, rot = lerp(0, -18, fly);
+            const noseX = lerp(cx, cx + 34, f) + dx, noseY = lerp(4, cy - 2, f) + dy;
+            const tailX = lerp(12, cx - 22, f) + dx, tailY = lerp(H - 6, cy + 12, f) + dy;
+            const wingTopX = lerp(W - 12, cx - 10, f) + dx, wingTopY = lerp(6, cy - 16, f) + dy;
+            const creaseX = lerp(cx, cx - 12, f) + dx, creaseY = lerp(cy, cy + 4, f) + dy;
+            const alpha = p > 0.78 ? clamp01(1 - (p - 0.78) / 0.16) : 1;
+            facets[0].setAttribute('d', `M${tailX},${tailY} L${noseX},${noseY} L${creaseX},${creaseY} Z`);
+            facets[1].setAttribute('d', `M${noseX},${noseY} L${wingTopX},${wingTopY} L${creaseX},${creaseY} Z`);
+            facets[2].setAttribute('d', `M${tailX},${tailY} L${creaseX},${creaseY} L${lerp(W - 14, cx - 4, f) + dx},${lerp(H - 6, cy + 16, f) + dy} Z`);
+            facets[3].setAttribute('d', `M${noseX},${noseY} L${creaseX},${creaseY} L${lerp(10, cx - 26, f) + dx},${lerp(6, cy - 8, f) + dy} Z`);
+            const tones = ['#173f5f', '#2a6f9a', '#9fcbef', '#9fdce0'];
+            facets.forEach((el, i) => { el.setAttribute('fill', tones[i]); el.setAttribute('opacity', String(alpha)); el.setAttribute('transform', `rotate(${rot} ${cx + dx} ${cy + dy})`); });
+            const wakeOp = fly > 0.05 && fly < 0.85 ? Math.sin(fly * Math.PI) * 0.85 : 0;
+            wakes[0].setAttribute('d', `M${cx + dx - 38},${cy + dy + 10} L${cx + dx - 16},${cy + dy + 2}`);
+            wakes[1].setAttribute('d', `M${cx + dx - 44},${cy + dy + 18} L${cx + dx - 24},${cy + dy + 10}`);
+            wakes.forEach((w) => { w.style.opacity = wakeOp; });
+            if (p < 1) requestAnimationFrame(frame);
+            else { btn.setAttribute('data-state', 'sent'); wakes.forEach((w) => { w.style.opacity = 0; }); setTimeout(() => { btn.removeAttribute('data-state'); running = false; }, 2400); }
+          }
+          requestAnimationFrame(frame);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
