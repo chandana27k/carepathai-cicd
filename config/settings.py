@@ -67,15 +67,11 @@ TEMPLATES = [
     },
 ]
 
-
-WSGI_APPLICATION = 'config.wsgi.application'
-
-
 # Database - Supabase PostgreSQL
-DATABASE_URL = os.getenv("DEV_DATABASE_URL")
+DATABASE_URL = os.getenv("DATABASE_URL") or os.getenv("DEV_DATABASE_URL")
 
 if not DATABASE_URL:
-    raise ValueError("DEV_DATABASE_URL is missing from .env")
+    raise ValueError("DATABASE_URL or DEV_DATABASE_URL is missing")
 
 DATABASES = {
     'default': dj_database_url.parse(
@@ -84,7 +80,6 @@ DATABASES = {
         ssl_require=True
     )
 }
-
 
 # Password validation
 AUTH_PASSWORD_VALIDATORS = [
