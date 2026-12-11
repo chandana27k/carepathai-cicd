@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from django.http import JsonResponse
 
 
 def dashboard(request):
@@ -23,3 +24,9 @@ def symptom_timeline(request):
 
 def visit_preparation(request):
     return render(request, 'core/visit_preparation.html')
+
+def health_check(request):
+    return JsonResponse({
+        "status": "healthy",
+        "application": "CarePath AI"
+    })
