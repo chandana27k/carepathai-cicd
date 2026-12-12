@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarePath AI | Patient Registration</title>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cb-bg: #e6ecef;
+            --cb-text: #14202a;
+            --cb-muted: #4c5a65;
+            --cb-primary: #2a6f9a;
+            --cb-primary-ink: #1d5578;
+            --cb-line: rgba(20,32,42,.12);
+            --cb-glass: rgba(255,255,255,.65);
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Urbanist', sans-serif;
+            color: var(--cb-text);
+            background:
+                radial-gradient(ellipse at 15% 15%, #bcd9f2 0%, transparent 38%),
+                radial-gradient(ellipse at 85% 80%, #bfe6d6 0%, transparent 38%),
+                radial-gradient(ellipse at 80% 10%, #f6cfc7 0%, transparent 30%),
+                var(--cb-bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+        }
+
+        .register-card {
+            width: 100%;
+            max-width: 470px;
+            padding: 38px;
+            border: 1px solid rgba(255,255,255,.85);
+            border-radius: 24px;
+            background: var(--cb-glass);
+            backdrop-filter: blur(22px);
+            box-shadow:
+                0 1px 0 rgba(255,255,255,.8) inset,
+                0 24px 48px -25px rgba(28,60,82,.30);
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 15px;
+            background: #14202a;
+            color: white;
+            font-size: 25px;
+        }
+
+        h1 {
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin: 0;
+        }
+
+        .subtitle {
+            color: var(--cb-muted);
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .form-area p {
+            margin: 18px 0;
+            color: var(--cb-text);
+        }
+
+        .form-area label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .form-area input {
+            display: block;
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--cb-line);
+            border-radius: 11px;
+            background: rgba(255,255,255,.75);
+            color: var(--cb-text);
+            font-family: 'Urbanist', sans-serif;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .form-area input:focus {
+            border-color: var(--cb-primary);
+            box-shadow: 0 0 0 3px rgba(42,111,154,.12);
+        }
+
+        .form-area .helptext {
+            display: block;
+            margin-top: 7px;
+            color: var(--cb-muted);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .form-area ul {
+            padding-left: 20px;
+            color: var(--cb-muted);
+            font-size: 12px;
+        }
+
+        .errorlist {
+            color: #b1412a !important;
+            font-size: 13px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 12px;
+            background: var(--cb-primary);
+            color: white;
+            font-family: 'Urbanist', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .submit-btn:hover {
+            background: var(--cb-primary-ink);
+            transform: translateY(-1px);
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 24px;
+            color: var(--cb-muted);
+            font-size: 14px;
+        }
+
+        .footer-text a {
+            color: var(--cb-primary-ink);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .footer-text a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .register-card {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="register-card">
+
+    <div class="flex items-center gap-3 mb-8">
+        <div class="brand-icon">✚</div>
+        <div>
+            <h1>CarePath AI</h1>
+            <p class="subtitle">Patient Consultation Prep</p>
+        </div>
+    </div>
+
+    <div class="mb-6">
+        <h2 class="text-2xl font-bold">Create your account</h2>
+        <p class="subtitle">Start your personal healthcare journey with CarePath AI.</p>
+    </div>
+
+    <form method="POST" class="form-area">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="submit-btn">
+            Create Patient Account
+        </button>
+    </form>
+
+    <div class="footer-text">
+        Already registered?
+        <a href="{% url 'patient_login' %}">Sign in</a>
+    </div>
+
+</div>
+
+</body>
+</html>

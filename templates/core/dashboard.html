@@ -149,10 +149,13 @@
           <span id="theme-icon" class="material-symbols-outlined text-[19px]" aria-hidden="true">dark_mode</span>
           <span id="theme-label">Dark Mode</span>
         </button>
-        <button id="signout-btn" type="button" class="cb-side-btn text-[var(--cb-down)]">
-          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">logout</span>
-          <span>Sign Out</span>
-        </button>
+        <form method="POST" action="{% url 'patient_logout' %}">
+        {% csrf_token %}
+       <button id="signout-btn" type="submit" class="cb-side-btn text-[var(--cb-down)] w-full">
+      <span class="material-symbols-outlined text-[19px]" aria-hidden="true">logout</span>
+      <span>Sign Out</span>
+      </button>
+    </form>
       </div>
     </aside>
 
@@ -757,17 +760,11 @@
         }
       });
 
-      document.getElementById('signout-btn')?.addEventListener('click', () => {
-        document.querySelectorAll('.view-panel').forEach((p) => p.classList.add('hidden'));
-        document.getElementById('view-signed-out')?.classList.remove('hidden');
-        document.getElementById('page-title').textContent = 'Session Locked';
-        document.getElementById('page-sub').textContent = 'Sign back in to access your OPD Visit Preparation workspace.';
-        document.querySelectorAll('aside [data-nav]').forEach((b) => b.removeAttribute('aria-current'));
-      });
+      
 
       document.getElementById('signin-btn')?.addEventListener('click', () => {
-        document.querySelector('aside [data-nav="dashboard"]')?.click();
-      });
+    window.location.href = "{% url 'patient_login' %}";
+});
 
       // Light / Dark theme toggle
       const body = document.body;

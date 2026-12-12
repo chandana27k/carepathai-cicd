@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarePath AI | Patient Login</title>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cb-bg: #e6ecef;
+            --cb-text: #14202a;
+            --cb-muted: #4c5a65;
+            --cb-primary: #2a6f9a;
+            --cb-primary-ink: #1d5578;
+            --cb-line: rgba(20,32,42,.12);
+            --cb-glass: rgba(255,255,255,.65);
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Urbanist', sans-serif;
+            color: var(--cb-text);
+            background:
+                radial-gradient(ellipse at 15% 15%, #bcd9f2 0%, transparent 38%),
+                radial-gradient(ellipse at 85% 80%, #bfe6d6 0%, transparent 38%),
+                radial-gradient(ellipse at 80% 10%, #f6cfc7 0%, transparent 30%),
+                var(--cb-bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 440px;
+            padding: 38px;
+            border: 1px solid rgba(255,255,255,.85);
+            border-radius: 24px;
+            background: var(--cb-glass);
+            backdrop-filter: blur(22px);
+            box-shadow:
+                0 1px 0 rgba(255,255,255,.8) inset,
+                0 24px 48px -25px rgba(28,60,82,.30);
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 15px;
+            background: #14202a;
+            color: white;
+            font-size: 25px;
+        }
+
+        h1 {
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: -.5px;
+            margin: 0;
+        }
+
+        .subtitle {
+            color: var(--cb-muted);
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        input {
+            display: block;
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 20px;
+            border: 1px solid var(--cb-line);
+            border-radius: 11px;
+            background: rgba(255,255,255,.75);
+            color: var(--cb-text);
+            font-family: 'Urbanist', sans-serif;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: var(--cb-primary);
+            box-shadow: 0 0 0 3px rgba(42,111,154,.12);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: var(--cb-primary);
+            color: white;
+            font-family: 'Urbanist', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .submit-btn:hover {
+            background: var(--cb-primary-ink);
+            transform: translateY(-1px);
+        }
+
+        .error {
+            color: #b1412a;
+            background: rgba(248,225,218,.7);
+            padding: 10px;
+            border-radius: 9px;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 24px;
+            color: var(--cb-muted);
+            font-size: 14px;
+        }
+
+        a {
+            color: var(--cb-primary-ink);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-card">
+
+    <div class="flex items-center gap-3 mb-8">
+        <div class="brand-icon">✚</div>
+        <div>
+            <h1>CarePath AI</h1>
+            <p class="subtitle">Patient Consultation Prep</p>
+        </div>
+    </div>
+
+    <div style="margin-bottom: 28px;">
+        <h2 style="font-size: 25px; font-weight: 700; margin: 0;">
+            Welcome Back
+        </h2>
+        <p class="subtitle">Sign in to access your healthcare workspace.</p>
+    </div>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username"
+               placeholder="Enter your username" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password"
+               placeholder="Enter your password" required>
+
+        <button type="submit" class="submit-btn">
+            Sign In to CarePath AI
+        </button>
+    </form>
+
+    <div class="footer-text">
+        New patient?
+        <a href="{% url 'patient_register' %}">Create an account</a>
+    </div>
+
+</div>
+
+</body>
+</html>
